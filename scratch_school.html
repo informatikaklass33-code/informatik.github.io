@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>🐱 Scratch-школа для детей</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #4d97ff 0%, #855cd6 50%, #ff6680 100%);
+    min-height: 100vh;
+    color: #333;
+  }
+  header {
+    background: #ff8c1a;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  header h1 { font-size: 2.5em; text-shadow: 2px 2px 0 #cc6600; }
+  header p { font-size: 1.2em; margin-top: 5px; }
+
+  nav {
+    background: #4d97ff;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  nav button {
+    background: white;
+    color: #4d97ff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  nav button:hover { transform: scale(1.05); background: #fff4d6; }
+  nav button.active { background: #ff8c1a; color: white; }
+
+  main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+  .section { display: none; animation: fadeIn 0.4s; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .card h2 { color: #4d97ff; margin-bottom: 15px; font-size: 1.8em; }
+  .card h3 { color: #855cd6; margin: 15px 0 10px; }
+
+  .block {
+    display: inline-block;
+    padding: 10px 16px;
+    margin: 4px;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95em;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+    position: relative;
+  }
+  .block.motion { background: #4c97ff; }
+  .block.looks { background: #9966ff; }
+  .block.sound { background: #cf63cf; }
+  .block.event { background: #ffbf00; color: #333; }
+  .block.control { background: #ffab19; color: #333; }
+  .block.sensing { background: #5cb1d6; }
+  .block.operator { background: #59c059; }
+  .block.variable { background: #ff8c1a; }
+  .block.custom { background: #ff6680; }
+
+  .block-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin: 15px 0;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+  }
+  .category-card {
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  .category-card:hover { transform: translateY(-5px) scale(1.03); }
+  .category-card .icon { font-size: 2.5em; display: block; margin-bottom: 8px; }
+
+  .quiz-question { font-size: 1.2em; margin-bottom: 20px; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    background: #f0f4ff;
+    border: 3px solid #4d97ff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.05em;
+    font-family: inherit;
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .quiz-option:hover { background: #d6e4ff; transform: translateX(5px); }
+  .quiz-option.correct { background: #b8f5c0; border-color: #2d8f3e; }
+  .quiz-option.wrong { background: #ffb8b8; border-color: #c53030; }
+
+  .progress-bar {
+    background: #e0e0e0;
+    border-radius: 20px;
+    height: 25px;
+    overflow: hidden;
+    margin: 15px 0;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, #ff8c1a, #ffbf00);
+    height: 100%;
+    transition: width 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+  }
+
+  .stars { font-size: 2em; text-align: center; margin: 15px 0; }
+
+  .btn {
+    background: #ff8c1a;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 15px;
+    transition: all 0.2s;
+  }
+  .btn:hover { background: #e67300; transform: scale(1.05); }
+  .btn.secondary { background: #4d97ff; }
+  .btn.secondary:hover { background: #3a7fd9; }
+  .btn.warning { background: #ff6680; }
+  .btn.warning:hover { background: #e64d6b; }
+
+  .feedback {
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-size: 1.1em;
+    display: none;
+  }
+  .feedback.show { display: block; animation: fadeIn 0.3s; }
+  .feedback.success { background: #d4f5dd; color: #1a6b2c; border-left: 5px solid #2d8f3e; }
+  .feedback.error { background: #ffe0e0; color: #8b1a1a; border-left: 5px solid #c53030; }
+  .feedback.warning { background: #fff4d6; color: #8a5a00; border-left: 5px solid #ff8c1a; }
+
+  .task-area {
+    background: #f5f7ff;
+    border: 3px dashed #4d97ff;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 100px;
+    margin: 15px 0;
+  }
+  .block-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 15px;
+    background: #fff4d6;
+    border-radius: 15px;
+    min-height: 60px;
+  }
+  .draggable { cursor: grab; user-select: none; }
+  .draggable:active { cursor: grabbing; }
+  .drop-zone {
+    min-height: 50px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 8px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .drop-zone.over { background: rgba(77,151,255,0.2); }
+
+  .stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+  }
+  .stat-box {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    flex: 1;
+    min-width: 150px;
+  }
+  .stat-box .num { font-size: 2.5em; color: #ff8c1a; font-weight: bold; }
+  .stat-box .label { color: #666; margin-top: 5px; }
+
+  .lesson-content { display: none; }
+  .lesson-content.active { display: block; }
+
+  .example-box {
+    background: #fff8e1;
+    border-left: 5px solid #ffbf00;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+  }
+
+  .difficulty-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+  }
+  .difficulty-nav button {
+    padding: 8px 16px;
+    font-size: 0.95em;
+    background: #4d97ff;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+  }
+  .difficulty-nav button:hover { background: #3a7fd9; }
+
+  .task-counter {
+    display: inline-block;
+    background: #f0f4ff;
+    color: #4d97ff;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    margin-left: 10px;
+  }
+
+  .debug-line {
+    display: block;
+    width: fit-content;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .debug-line:hover { transform: translateX(5px); }
+
+  .task-list-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f5f7ff;
+    border: 2px solid #e0e6ff;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    text-align: left;
+    width: 100%;
+    font-size: 1em;
+  }
+  .task-list-item:hover { background: #e0e6ff; transform: translateX(3px); }
+  .task-list-item.done { background: #d4f5dd; border-color: #a8e6b8; }
+  .task-list-item.undone { background: #fff4d6; border-color: #ffd699; }
+  .task-list-item .task-title { flex: 1; font-weight: bold; }
+  .task-list-item .task-stars { font-size: 0.85em; color: #888; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.8em; }
+    nav button { padding: 10px 16px; font-size: 0.95em; }
+    .card { padding: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🐱 Scratch-школа</h1>
+  <p>Учимся программировать играя!</p>
+</header>
+
+<nav>
+  <button onclick="showSection('home', this)" class="active">🏠 Главная</button>
+  <button onclick="showSection('lessons', this)">📚 Уроки</button>
+  <button onclick="showSection('quiz', this)">🧠 Квиз</button>
+  <button onclick="showSection('tasks', this)">🎯 Задания</button>
+  <button onclick="showSection('progress', this)">🏆 Прогресс</button>
+</nav>
+
+<main>
+
+<section id="home" class="section active">
+  <div class="card">
+    <h2>Привет, юный программист! 👋</h2>
+    <p style="font-size:1.15em; line-height:1.6;">
+      Добро пожаловать в <b>Scratch-школу</b>! Здесь ты научишься создавать свои собственные игры, мультики и анимации с помощью волшебных блоков Scratch.
+    </p>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="num" id="statLessons">0</div>
+        <div class="label">📚 Уроков пройдено</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statQuiz">0</div>
+        <div class="label">✅ Правильных ответов</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statStars">0</div>
+        <div class="label">⭐ Звёзд собрано</div>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:1.1em;">
+      Начни с <b>уроков</b>, чтобы узнать про блоки, потом проверь себя в <b>квизе</b> и реши <b>задания</b>! 🚀
+    </p>
+  </div>
+</section>
+
+<section id="lessons" class="section">
+  <div class="card">
+    <h2>📚 Уроки по блокам Scratch</h2>
+    <p>Выбери категорию и узнай, что умеют её блоки:</p>
+    <div class="category-grid" id="categoryGrid"></div>
+  </div>
+  <div class="card lesson-content" id="lessonContent">
+    <button class="btn secondary" onclick="backToCategories()" style="margin-bottom:15px;">← Назад к категориям</button>
+    <div id="lessonBody"></div>
+  </div>
+</section>
+
+<section id="quiz" class="section">
+  <div class="card" id="quizCard">
+    <h2>🧠 Квиз по Scratch</h2>
+    <div class="progress-bar">
+      <div class="progress-fill" id="quizProgress" style="width:0%">0 / 0</div>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</section>
+
+<section id="tasks" class="section">
+  <div class="card">
+    <h2>🎯 Интерактивные задания</h2>
+    <p>Собери правильный код, предскажи результат или найди ошибку!</p>
+    <p style="color:#666; font-size:0.95em; margin-top:5px;"><i>💡 Чтобы перейти к следующему заданию, сначала реши текущее!</i></p>
+    <div id="taskBody"></div>
+  </div>
+</section>
+
+<section id="progress" class="section">
+  <div class="card">
+    <h2>🏆 Твой прогресс</h2>
+    <div class="stars" id="progressStars"></div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="num" id="pLessons">0</div>
+        <div class="label">Уроков</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="pQuiz">0</div>
+        <div class="label">Правильных ответов</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="pTasks">0</div>
+        <div class="label">Заданий решено</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="pStars">0</div>
+        <div class="label">⭐ Звёзд</div>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:1.1em; margin-top:15px;" id="rankText"></p>
+    <div style="text-align:center;">
+      <button class="btn" onclick="resetProgress()">🔄 Начать заново</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ============ ДАННЫЕ ============
+const categories = {
+  motion: {
+    name: 'Движение', icon: '🏃', color: '#4c97ff',
+    desc: 'Блоки движения заставляют спрайта перемещаться по сцене.',
+    blocks: [
+      { name: 'идти 10 шагов', code: 'motion' },
+      { name: 'повернуть ↻ на 15 градусов', code: 'motion' },
+      { name: 'повернуть ↺ на 15 градусов', code: 'motion' },
+      { name: 'перейти в x:0 y:0', code: 'motion' },
+      { name: 'идти к указателю мыши', code: 'motion' }
+    ],
+    lesson: `<h3>🏃 Блоки движения</h3>
+      <p>Эти блоки синего цвета. Они двигают твоего персонажа (спрайта) по сцене.</p>
+      <div class="example-box">
+        <b>Пример:</b> Пусть кот пройдёт 50 шагов вперёд:
+        <div class="block-stack">
+          <div class="block event">⚑ когда нажат флаг</div>
+          <div class="block motion">идти 50 шагов</div>
+        </div>
+      </div>
+      <p>📌 <b>Полезно знать:</b> Блок <b>"повернуть"</b> меняет направление спрайта, но не двигает его.</p>`
+  },
+  looks: {
+    name: 'Внешность', icon: '👀', color: '#9966ff',
+    desc: 'Блоки меняют внешний вид спрайта: размер, костюм, речь.',
+    blocks: [
+      { name: 'говорить Привет! 2 секунд', code: 'looks' },
+      { name: 'изменить размер на 10', code: 'looks' },
+      { name: 'задать размер 100 %', code: 'looks' },
+      { name: 'показаться', code: 'looks' },
+      { name: 'спрятаться', code: 'looks' }
+    ],
+    lesson: `<h3>👀 Блоки внешности</h3>
+      <p>Фиолетовые блоки. С их помощью спрайт может говорить, думать, менять размер и костюмы.</p>
+      <div class="example-box">
+        <b>Пример:</b> Кот поздоровается и увеличится:
+        <div class="block-stack">
+          <div class="block event">⚑ когда нажат флаг</div>
+          <div class="block looks">говорить Привет! 2 секунд</div>
+          <div class="block looks">изменить размер на 50</div>
+        </div>
+      </div>`
+  },
+  sound: {
+    name: 'Звук', icon: '🔊', color: '#cf63cf',
+    desc: 'Блоки для воспроизведения звуков и музыки.',
+    blocks: [
+      { name: 'играть звук Meow до окончания', code: 'sound' },
+      { name: 'запустить звук Meow', code: 'sound' },
+      { name: 'изменить громкость на -10', code: 'sound' },
+      { name: 'задать громкость 100 %', code: 'sound' }
+    ],
+    lesson: `<h3>🔊 Блоки звука</h3>
+      <p>Розовые блоки. Используй их, чтобы добавить музыку или звуковые эффекты.</p>
+      <div class="example-box">
+        <b>Пример:</b> Проиграть мяуканье:
+        <div class="block-stack">
+          <div class="block event">⚑ когда нажат флаг</div>
+          <div class="block sound">играть звук Meow до окончания</div>
+        </div>
+      </div>`
+  },
+  event: {
+    name: 'События', icon: '⚑', color: '#ffbf00',
+    desc: 'С этих блоков начинается любой скрипт! Они запускают код.',
+    blocks: [
+      { name: '⚑ когда нажат флаг', code: 'event' },
+      { name: 'когда клавиша [пробел] нажата', code: 'event' },
+      { name: 'когда спрайт нажат', code: 'event' },
+      { name: 'когда я получу сообщение1', code: 'event' },
+      { name: 'передать сообщение1', code: 'event' }
+    ],
+    lesson: `<h3>⚑ Блоки событий</h3>
+      <p>Жёлтые блоки — самые важные! Любой скрипт начинается с них. Без них код не запустится.</p>
+      <div class="example-box">
+        <b>Пример:</b> Запуск по нажатию пробела:
+        <div class="block-stack">
+          <div class="block event">когда клавиша [пробел] нажата</div>
+          <div class="block motion">идти 10 шагов</div>
+        </div>
+      </div>
+      <p>📌 <b>Сообщения</b> — это способ общения между спрайтами!</p>`
+  },
+  control: {
+    name: 'Управление', icon: '🔁', color: '#ffab19',
+    desc: 'Циклы, условия и паузы — управляем порядком выполнения.',
+    blocks: [
+      { name: 'ждать 1 секунд', code: 'control' },
+      { name: 'повторить 10 раз', code: 'control' },
+      { name: 'всегда', code: 'control' },
+      { name: 'если ... то', code: 'control' },
+      { name: 'если ... то ... иначе', code: 'control' }
+    ],
+    lesson: `<h3>🔁 Блоки управления</h3>
+      <p>Жёлто-оранжевые блоки. Они решают, <b>когда</b> и <b>сколько раз</b> выполнять команды.</p>
+      <div class="example-box">
+        <b>Пример:</b> Повторить 5 раз:
+        <div class="block-stack">
+          <div class="block event">⚑ когда нажат флаг</div>
+          <div class="block control">повторить 5 раз
+            <div class="block motion" style="margin-left:20px;">идти 10 шагов</div>
+            <div class="block control" style="margin-left:20px;">ждать 0.5 секунд</div>
+          </div>
+        </div>
+      </div>
+      <p>📌 Блок <b>"всегда"</b> — это бесконечный цикл. Он работает, пока программа запущена.</p>`
+  },
+  sensing: {
+    name: 'Сенсоры', icon: '📡', color: '#5cb1d6',
+    desc: 'Спрайт "чувствует" мир: мышь, клавиши, другие спрайты.',
+    blocks: [
+      { name: 'касается указатель мыши?', code: 'sensing' },
+      { name: 'касается цвета [красный]?', code: 'sensing' },
+      { name: 'расстояние до указателя мыши', code: 'sensing' },
+      { name: 'нажата клавиша [пробел]?', code: 'sensing' },
+      { name: 'спросить и ждать', code: 'sensing' }
+    ],
+    lesson: `<h3>📡 Блоки сенсоров</h3>
+      <p>Голубые блоки. С их помощью спрайт "видит" и "слышит" мир вокруг.</p>
+      <div class="example-box">
+        <b>Пример:</b> Если мышка касается кота — мяукнуть:
+        <div class="block-stack">
+          <div class="block event">⚑ когда нажат флаг</div>
+          <div class="block control">всегда
+            <div class="block control" style="margin-left:20px;">если <span class="block sensing" style="padding:4px 8px;">касается указатель мыши?</span> то
+              <div class="block sound" style="margin-left:20px;">играть звук Meow</div>
+            </div>
+          </div>
+        </div>
+      </div>`
+  },
+  operator: {
+    name: 'Операторы', icon: '➕', color: '#59c059',
+    desc: 'Математика, сравнения и логика.',
+    blocks: [
+      { name: '+ (сложение)', code: 'operator' },
+      { name: '- (вычитание)', code: 'operator' },
+      { name: '> (больше)', code: 'operator' },
+      { name: '= (равно)', code: 'operator' },
+      { name: 'и / или / не', code: 'operator' }
+    ],
+    lesson: `<h3>➕ Блоки операторов</h3>
+      <p>Зелёные блоки — для вычислений и сравнений.</p>
+      <div class="example-box">
+        <b>Пример:</b> Если счёт больше 10 — победа:
+        <div class="block-stack">
+          <div class="block control">если <span class="block operator" style="padding:4px 8px;">счёт > 10</span> то
+            <div class="block looks" style="margin-left:20px;">говорить Победа!</div>
+          </div>
+        </div>
+      </div>`
+  },
+  variable: {
+    name: 'Переменные', icon: '📦', color: '#ff8c1a',
+    desc: 'Храним числа, счёт, жизни и другую информацию.',
+    blocks: [
+      { name: 'задать счёт = 0', code: 'variable' },
+      { name: 'изменить счёт на 1', code: 'variable' },
+      { name: 'показать переменную', code: 'variable' },
+      { name: 'скрыть переменную', code: 'variable' }
+    ],
+    lesson: `<h3>📦 Блоки переменных</h3>
+      <p>Оранжевые блоки. Переменная — это "коробочка", в которой хранится число или слово.</p>
+      <div class="example-box">
+        <b>Пример:</b> Счётчик очков:
+        <div class="block-stack">
+          <div class="block event">⚑ когда нажат флаг</div>
+          <div class="block variable">задать счёт = 0</div>
+          <div class="block control">всегда
+            <div class="block control" style="margin-left:20px;">если нажат пробел то
+              <div class="block variable" style="margin-left:20px;">изменить счёт на 1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p>📌 Чтобы создать переменную — нажми <b>"Создать переменную"</b> в разделе "Переменные".</p>`
+  }
+};
+
+const quizQuestions = [
+  { q: 'Какого цвета блоки, отвечающие за движение спрайта?', options: ['Красные', 'Синие', 'Зелёные', 'Жёлтые'], correct: 1, explanation: 'Блоки движения — синего цвета 🏃' },
+  { q: 'С какого блока обычно начинается любой скрипт?', options: ['«идти 10 шагов»', '«⚑ когда нажат флаг»', '«всегда»', '«говорить Привет»'], correct: 1, explanation: 'События (жёлтые блоки) запускают скрипт!' },
+  { q: 'Что сделает этот код?<br><div class="block-stack"><div class="block event">⚑ когда нажат флаг</div><div class="block motion">идти 100 шагов</div></div>', options: ['Спрайт исчезнет', 'Спрайт пройдёт 100 шагов', 'Спрайт повернётся', 'Ничего не произойдёт'], correct: 1, explanation: 'Блок «идти» двигает спрайта вперёд на указанное число шагов.' },
+  { q: 'Какой блок заставит спрайт повторять действие много раз?', options: ['«ждать»', '«повторить N раз»', '«говорить»', '«перейти в x:0 y:0»'], correct: 1, explanation: 'Блок «повторить» — это цикл 🔁' },
+  { q: 'Что делает блок «спрятаться»?', options: ['Удаляет спрайт', 'Делает спрайт невидимым', 'Уменьшает спрайт', 'Останавливает программу'], correct: 1, explanation: 'Спрайт становится невидимым, но остаётся на сцене 👻' },
+  { q: 'Как сделать, чтобы спрайт говорил "Привет!"?', options: ['«играть звук»', '«говорить Привет!»', '«спросить и ждать»', '«передать сообщение»'], correct: 1, explanation: 'Блок «говорить» показывает облачко с текстом 💬' },
+  { q: 'Какой блок проверяет, нажата ли клавиша?', options: ['Блок движения', 'Блок сенсоров', 'Блок внешности', 'Блок событий'], correct: 1, explanation: 'Сенсоры (голубые) отвечают за "чувства" спрайта 📡' },
+  { q: 'Что хранит переменная?', options: ['Только картинки', 'Числа или слова', 'Только звуки', 'Ничего'], correct: 1, explanation: 'Переменная — это "коробочка" для данных 📦' },
+  { q: 'Что делает блок «всегда»?', options: ['Выполняет код 1 раз', 'Выполняет код бесконечно', 'Останавливает код', 'Ждёт 1 секунду'], correct: 1, explanation: '«Всегда» — это бесконечный цикл 🔁' },
+  { q: 'Как передать сообщение другому спрайту?', options: ['«говорить»', '«передать сообщение»', '«изменить размер»', '«идти к»'], correct: 1, explanation: 'Блок «передать» посылает сигнал другим спрайтам 📢' }
+];
+
+const tasks = [
+  { title: 'Задание 1: Заставь кота пройти 50 шагов', description: 'Собери скрипт: при нажатии на флажок кот должен пройти 50 шагов.', difficulty: 1, type: 'build',
+    pool: [
+      { text: 'говорить Привет!', type: 'looks' },
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'идти 50 шагов', type: 'motion' },
+      { text: 'спрятаться', type: 'looks' }
+    ],
+    answer: ['⚑ когда нажат флаг', 'идти 50 шагов'],
+    hint: 'Начни с жёлтого блока-события!'
+  },
+  { title: 'Задание 2: Кот говорит и увеличивается', description: 'При запуске флажка кот должен сказать "Мяу!" 2 секунды, а потом увеличиться на 20%.', difficulty: 1, type: 'build',
+    pool: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'говорить Мяу! 2 секунд', type: 'looks' },
+      { text: 'изменить размер на 20', type: 'looks' },
+      { text: 'идти 10 шагов', type: 'motion' },
+      { text: 'ждать 1 секунд', type: 'control' }
+    ],
+    answer: ['⚑ когда нажат флаг', 'говорить Мяу! 2 секунд', 'изменить размер на 20'],
+    hint: 'Нужны 3 блока: событие, речь и размер.'
+  },
+  { title: 'Задание 3: Бесконечное движение', description: 'Сделай так, чтобы кот бесконечно шёл вперёд и поворачивал.', difficulty: 2, type: 'build',
+    pool: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'всегда', type: 'control' },
+      { text: 'идти 10 шагов', type: 'motion' },
+      { text: 'повернуть ↻ на 15 градусов', type: 'motion' },
+      { text: 'спрятаться', type: 'looks' }
+    ],
+    answer: ['⚑ когда нажат флаг', 'всегда', 'идти 10 шагов', 'повернуть ↻ на 15 градусов'],
+    hint: 'Бесконечный цикл — это блок «всегда».'
+  },
+  { title: '⭐ Задание 4: Нарисуй квадрат!', description: 'Кот должен нарисовать квадрат: 4 раза пройти 100 шагов и повернуться на 90°.', difficulty: 2, type: 'build',
+    pool: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'повторить 4 раза', type: 'control' },
+      { text: 'идти 100 шагов', type: 'motion' },
+      { text: 'повернуть ↻ на 90 градусов', type: 'motion' },
+      { text: 'всегда', type: 'control' },
+      { text: 'говорить Квадрат!', type: 'looks' }
+    ],
+    answer: ['⚑ когда нажат флаг', 'повторить 4 раза', 'идти 100 шагов', 'повернуть ↻ на 90 градусов'],
+    hint: 'Квадрат = 4 стороны. Используй цикл «повторить 4 раза».'
+  },
+  { title: '⭐ Задание 5: Счётчик очков', description: 'При старте задай счёт = 0, а потом увеличь его на 1.', difficulty: 2, type: 'build',
+    pool: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'задать счёт = 0', type: 'variable' },
+      { text: 'изменить счёт на 1', type: 'variable' },
+      { text: 'говорить Привет!', type: 'looks' }
+    ],
+    answer: ['⚑ когда нажат флаг', 'задать счёт = 0', 'изменить счёт на 1'],
+    hint: 'Нужно задать значение, а потом изменить.'
+  },
+  { title: '⭐⭐ Задание 6: Что выведет код?', description: 'Посмотри на код и выбери, что окажется в переменной «счёт» в конце:', difficulty: 3, type: 'predict',
+    code: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'задать счёт = 0', type: 'variable' },
+      { text: 'повторить 5 раз', type: 'control' },
+      { text: 'изменить счёт на 2', type: 'variable' }
+    ],
+    options: ['2', '5', '7', '10'],
+    answer: 3,
+    hint: 'Цикл повторяется 5 раз, каждый раз счёт увеличивается на 2.'
+  },
+  { title: '⭐⭐ Задание 7: Найди ошибку!', description: 'В этом коде есть ЛИШНИЙ блок, который мешает нарисовать квадрат. Найди его!', difficulty: 3, type: 'debug',
+    code: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'повторить 4 раза', type: 'control' },
+      { text: 'идти 100 шагов', type: 'motion' },
+      { text: 'повернуть ↻ на 90 градусов', type: 'motion' },
+      { text: 'говорить Привет!', type: 'looks' }
+    ],
+    wrongIndex: 4,
+    hint: 'Подумай: что должно быть внутри цикла, чтобы получился квадрат?'
+  },
+  { title: '⭐⭐ Задание 8: Условие и отскок', description: 'Если кот касается края сцены — он должен отскочить назад.', difficulty: 3, type: 'build',
+    pool: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'всегда', type: 'control' },
+      { text: 'идти 10 шагов', type: 'motion' },
+      { text: 'если касается края? то', type: 'control' },
+      { text: 'повернуть на 180 градусов', type: 'motion' },
+      { text: 'спрятаться', type: 'looks' }
+    ],
+    answer: ['⚑ когда нажат флаг', 'всегда', 'идти 10 шагов', 'если касается края? то', 'повернуть на 180 градусов'],
+    hint: 'Нужен бесконечный цикл, а внутри — условие.'
+  },
+  { title: '⭐⭐⭐ Задание 9: Что выведет код?', description: 'Посмотри на вложенные циклы и выбери, сколько раз выполнится внутренний блок «идти»:', difficulty: 4, type: 'predict',
+    code: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'повторить 3 раза', type: 'control' },
+      { text: '  повторить 4 раза', type: 'control' },
+      { text: '    идти 10 шагов', type: 'motion' }
+    ],
+    options: ['3', '4', '7', '12'],
+    answer: 3,
+    hint: 'Внешний цикл 3 раза, внутренний 4 раза. Перемножь!'
+  },
+  { title: '⭐⭐⭐ Задание 10: Найди ошибку в условии!', description: 'Программист хотел: «Если счёт больше 10 — сказать "Победа!"». Но код работает неправильно. Где ошибка?', difficulty: 4, type: 'debug',
+    code: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'задать счёт = 0', type: 'variable' },
+      { text: 'если счёт = 10 то', type: 'control' },
+      { text: '  говорить Победа!', type: 'looks' }
+    ],
+    wrongIndex: 2,
+    hint: 'Нужно проверить, что счёт БОЛЬШЕ 10, а не равен.'
+  },
+  { title: '⭐⭐⭐ Задание 11: Жизни в игре', description: 'Сделай так: задать жизни = 3, и пока жизни > 0 — идти вперёд. Если жизни = 0 — сказать "Конец игры".', difficulty: 4, type: 'build',
+    pool: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'задать жизни = 3', type: 'variable' },
+      { text: 'повторять пока жизни > 0', type: 'control' },
+      { text: 'идти 10 шагов', type: 'motion' },
+      { text: 'ждать 0.5 секунд', type: 'control' },
+      { text: 'изменить жизни на -1', type: 'variable' },
+      { text: 'говорить Конец игры!', type: 'looks' },
+      { text: 'спрятаться', type: 'looks' }
+    ],
+    answer: ['⚑ когда нажат флаг', 'задать жизни = 3', 'повторять пока жизни > 0', 'идти 10 шагов', 'изменить жизни на -1', 'говорить Конец игры!'],
+    hint: 'Цикл «повторять пока» — это цикл с условием.'
+  },
+  { title: '⭐⭐⭐⭐ Задание 12: Мастер-загадка', description: 'Что получится в переменной «x» после выполнения этого кода?', difficulty: 5, type: 'predict',
+    code: [
+      { text: '⚑ когда нажат флаг', type: 'event' },
+      { text: 'задать x = 1', type: 'variable' },
+      { text: 'повторить 4 раза', type: 'control' },
+      { text: '  изменить x на x', type: 'variable' }
+    ],
+    options: ['4', '8', '16', '32'],
+    answer: 2,
+    hint: 'Шаг 1: x=1. Шаг 2: x=1+1=2. Шаг 3: x=2+2=4. Шаг 4: x=4+4=?'
+  }
+];
+
+// ============ СОСТОЯНИЕ ============
+let state = {
+  lessons: JSON.parse(localStorage.getItem('scratchLessons') || '{}'),
+  quizCorrect: parseInt(localStorage.getItem('scratchQuizCorrect') || '0'),
+  tasksDone: JSON.parse(localStorage.getItem('scratchTasks') || '{}'),
+  currentQuiz: 0,
+  quizAnswered: false
+};
+
+function save() {
+  localStorage.setItem('scratchLessons', JSON.stringify(state.lessons));
+  localStorage.setItem('scratchQuizCorrect', state.quizCorrect);
+  localStorage.setItem('scratchTasks', JSON.stringify(state.tasksDone));
+}
+
+function getStars() {
+  return Object.keys(state.lessons).length + state.quizCorrect + Object.keys(state.tasksDone).length;
+}
+
+// ============ НАВИГАЦИЯ ============
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (id === 'quiz') startQuiz();
+  if (id === 'tasks') showTaskList();
+  if (id === 'progress') updateProgress();
+  if (id === 'home') updateHome();
+}
+
+// ============ УРОКИ ============
+function renderCategories() {
+  const grid = document.getElementById('categoryGrid');
+  grid.innerHTML = '';
+  for (const key in categories) {
+    const c = categories[key];
+    const done = state.lessons[key];
+    const div = document.createElement('div');
+    div.className = 'category-card';
+    div.style.background = c.color;
+    div.innerHTML = `<span class="icon">${c.icon}</span>${c.name}${done ? ' ✅' : ''}`;
+    div.onclick = () => openLesson(key);
+    grid.appendChild(div);
+  }
+}
+
+function openLesson(key) {
+  const c = categories[key];
+  document.getElementById('categoryGrid').parentElement.style.display = 'none';
+  document.getElementById('lessonContent').classList.add('active');
+  let blocksHtml = c.blocks.map(b => `<div class="block ${b.code}">${b.name}</div>`).join('');
+  document.getElementById('lessonBody').innerHTML = `
+    <h2>${c.icon} ${c.name}</h2>
+    <p style="font-size:1.1em; margin-bottom:15px;">${c.desc}</p>
+    <h3>Блоки этой категории:</h3>
+    <div style="background:#f5f7ff; padding:15px; border-radius:10px; margin:10px 0;">
+      ${blocksHtml}
+    </div>
+    ${c.lesson}
+    <div style="text-align:center; margin-top:20px;">
+      <button class="btn" onclick="completeLesson('${key}')">✅ Я понял(а)! Получить звезду ⭐</button>
+    </div>
+  `;
+}
+
+function completeLesson(key) {
+  if (!state.lessons[key]) {
+    state.lessons[key] = true;
+    save();
+    alert('🎉 Отлично! Ты получил звезду за урок "' + categories[key].name + '"!');
+  } else {
+    alert('Ты уже прошёл этот урок!');
+  }
+  backToCategories();
+}
+
+function backToCategories() {
+  document.getElementById('categoryGrid').parentElement.style.display = 'block';
+  document.getElementById('lessonContent').classList.remove('active');
+  renderCategories();
+}
+
+// ============ КВИЗ ============
+function startQuiz() {
+  state.currentQuiz = 0;
+  state.quizAnswered = false;
+  showQuizQuestion();
+}
+
+function showQuizQuestion() {
+  const body = document.getElementById('quizBody');
+  const progress = document.getElementById('quizProgress');
+  if (state.currentQuiz >= quizQuestions.length) {
+    body.innerHTML = `
+      <div style="text-align:center;">
+        <h3>🎉 Квиз завершён!</h3>
+        <div class="stars">${'⭐'.repeat(Math.min(5, Math.ceil(state.quizCorrect/2)))}</div>
+        <p style="font-size:1.2em;">Ты ответил правильно на <b>${state.quizCorrect}</b> из <b>${quizQuestions.length}</b> вопросов!</p>
+        <button class="btn" onclick="startQuiz()">🔄 Пройти ещё раз</button>
+      </div>
+    `;
+    progress.style.width = '100%';
+    progress.textContent = `${quizQuestions.length} / ${quizQuestions.length}`;
+    return;
+  }
+  const q = quizQuestions[state.currentQuiz];
+  progress.style.width = (state.currentQuiz / quizQuestions.length * 100) + '%';
+  progress.textContent = `${state.currentQuiz} / ${quizQuestions.length}`;
+  let optsHtml = q.options.map((o, i) => `<button class="quiz-option" onclick="answerQuiz(${i})">${o}</button>`).join('');
+  body.innerHTML = `
+    <div class="quiz-question"><b>Вопрос ${state.currentQuiz + 1}:</b> ${q.q}</div>
+    <div class="quiz-options">${optsHtml}</div>
+    <div class="feedback" id="quizFeedback"></div>
+  `;
+  state.quizAnswered = false;
+}
+
+function answerQuiz(idx) {
+  if (state.quizAnswered) return;
+  state.quizAnswered = true;
+  const q = quizQuestions[state.currentQuiz];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach((o, i) => {
+    o.style.pointerEvents = 'none';
+    if (i === q.correct) o.classList.add('correct');
+    else if (i === idx) o.classList.add('wrong');
+  });
+  const fb = document.getElementById('quizFeedback');
+  if (idx === q.correct) {
+    state.quizCorrect++;
+    save();
+    fb.className = 'feedback show success';
+    fb.innerHTML = `✅ Правильно! ${q.explanation}`;
+  } else {
+    fb.className = 'feedback show error';
+    fb.innerHTML = `❌ Не совсем. ${q.explanation}`;
+  }
+  setTimeout(() => {
+    state.currentQuiz++;
+    showQuizQuestion();
+  }, 2200);
+}
+
+// ============ ЗАДАНИЯ ============
+let currentTask = 0;
+
+// Найти следующее невыполненное задание после idx
+function findNextUndone(afterIdx) {
+  for (let i = afterIdx + 1; i < tasks.length; i++) {
+    if (!state.tasksDone[i]) return i;
+  }
+  return -1; // все выполнены
+}
+
+// Показать список заданий
+function showTaskList() {
+  const body = document.getElementById('taskBody');
+  const doneCount = Object.keys(state.tasksDone).length;
+  const allDone = doneCount === tasks.length;
+
+  let html = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
+      <h3 style="margin:0;">📋 Список заданий</h3>
+      <span style="background:#f0f4ff; color:#4d97ff; padding:6px 14px; border-radius:15px; font-weight:bold;">
+        Выполнено: ${doneCount} / ${tasks.length}
+      </span>
+    </div>
+  `;
+
+  if (allDone) {
+    html += `
+      <div style="background:#d4f5dd; border:3px solid #2d8f3e; border-radius:15px; padding:20px; text-align:center; margin-bottom:20px;">
+        <h3 style="color:#1a6b2c; margin:0;">🏆 Все задания выполнены!</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p style="font-size:1.1em;">Ты настоящий Scratch-мастер!</p>
+      </div>
+    `;
+  } else {
+    const undone = tasks.map((t, i) => ({ t, i })).filter(x => !state.tasksDone[x.i]);
+    html += `
+      <div style="background:#fff4d6; border:2px solid #ffbf00; border-radius:12px; padding:15px; margin-bottom:20px;">
+        <p style="margin:0; font-weight:bold; color:#8a5a00;">
+          ⚠️ Осталось невыполненных заданий: ${undone.length}
+        </p>
+        <p style="margin:5px 0 0; color:#8a5a00; font-size:0.95em;">
+          Чтобы завершить курс, реши все задания по порядку!
+        </p>
+      </div>
+    `;
+  }
+
+  html += '<div style="display:flex; flex-direction:column; gap:10px;">';
+  tasks.forEach((t, i) => {
+    const done = state.tasksDone[i];
+    const stars = '⭐'.repeat(t.difficulty);
+    html += `
+      <button class="task-list-item ${done ? 'done' : 'undone'}" onclick="showTask(${i})">
+        <span style="font-size:1.3em;">${done ? '✅' : '⬜'}</span>
+        <span class="task-title">${t.title}</span>
+        <span class="task-stars">${stars}</span>
+      </button>
+    `;
+  });
+  html += '</div>';
+
+  body.innerHTML = html;
+}
+
+function showTask(idx) {
+  currentTask = idx;
+  const body = document.getElementById('taskBody');
+
+  if (idx >= tasks.length) {
+    showTaskList();
+    return;
+  }
+
+  const t = tasks[idx];
+  const done = state.tasksDone[idx];
+  const diffStars = '⭐'.repeat(t.difficulty);
+
+  const navHtml = `
+    <div class="difficulty-nav">
+      <button onclick="jumpToDifficulty(1)">🟢 Лёгкие</button>
+      <button onclick="jumpToDifficulty(2)">🟡 Средние</button>
+      <button onclick="jumpToDifficulty(3)">🔴 Сложные</button>
+      <button onclick="showTaskList()" style="background:#855cd6;">📋 К списку</button>
+    </div>
+  `;
+
+  if (t.type === 'build') renderBuildTask(t, idx, done, diffStars, navHtml);
+  else if (t.type === 'predict') renderPredictTask(t, idx, done, diffStars, navHtml);
+  else if (t.type === 'debug') renderDebugTask(t, idx, done, diffStars, navHtml);
+}
+
+function jumpToDifficulty(level) {
+  const idx = tasks.findIndex(t => t.difficulty === level);
+  if (idx >= 0) showTask(idx);
+}
+
+// Переход к следующему заданию — только если текущее выполнено!
+function nextTask() {
+  if (!state.tasksDone[currentTask]) {
+    // Показываем предупреждение прямо в задании
+    const fb = document.getElementById('taskFeedback');
+    if (fb) {
+      fb.className = 'feedback show warning';
+      fb.innerHTML = `⚠️ <b>Сначала реши это задание!</b> Чтобы перейти дальше, нужно получить зелёный ответ ✅`;
+      // Прокрутка к feedback
+      fb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return;
+  }
+  const nextIdx = findNextUndone(currentTask);
+  if (nextIdx === -1) {
+    // Все задания выполнены!
+    showTaskList();
+  } else {
+    showTask(nextIdx);
+  }
+}
+
+function renderBuildTask(t, idx, done, diffStars, navHtml) {
+  const body = document.getElementById('taskBody');
+  let poolHtml = t.pool.map((b, i) =>
+    `<div class="block ${b.type} draggable" draggable="true" data-idx="${i}" data-text="${b.text}">${b.text}</div>`
+  ).join('');
+  body.innerHTML = `
+    ${navHtml}
+    <h3>${t.title} ${done ? '✅' : ''}
+      <span style="font-size:0.8em; color:#888;">${diffStars}</span>
+      <span class="task-counter">Задание ${idx + 1} / ${tasks.length}</span>
+    </h3>
+    <p style="font-size:1.05em; margin:10px 0;">${t.description}</p>
+    <p style="color:#666;"><i>💡 Подсказка: ${t.hint}</i></p>
+    <p style="margin-top:15px;"><b>📦 Доступные блоки:</b> <span style="font-size:0.85em; color:#888;">(кликай или перетаскивай)</span></p>
+    <div class="block-pool" id="pool">${poolHtml}</div>
+    <p style="margin-top:15px;"><b>🔧 Твой скрипт:</b></p>
+    <div class="task-area">
+      <div class="drop-zone" id="dropZone"></div>
+    </div>
+    <div class="feedback" id="taskFeedback"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      ${idx > 0 ? `<button class="btn secondary" onclick="showTask(${idx-1})">⬅️ Назад</button>` : ''}
+      <button class="btn" onclick="checkTask()">✅ Проверить</button>
+      <button class="btn secondary" onclick="resetTask()">🔄 Сбросить</button>
+      <button class="btn warning" onclick="nextTask()">➡️ Следующее</button>
+    </div>
+  `;
+  setupDragAndDrop();
+}
+
+function renderPredictTask(t, idx, done, diffStars, navHtml) {
+  const body = document.getElementById('taskBody');
+  const codeHtml = t.code.map(b => `<div class="block ${b.type}">${b.text}</div>`).join('');
+  const optsHtml = t.options.map((o, i) =>
+    `<button class="quiz-option" data-idx="${i}" onclick="checkPredict(${i})">${o}</button>`
+  ).join('');
+  body.innerHTML = `
+    ${navHtml}
+    <h3>${t.title} ${done ? '✅' : ''}
+      <span style="font-size:0.8em; color:#888;">${diffStars}</span>
+      <span class="task-counter">Задание ${idx + 1} / ${tasks.length}</span>
+    </h3>
+    <p style="font-size:1.05em; margin:10px 0;">${t.description}</p>
+    <p style="color:#666;"><i>💡 Подсказка: ${t.hint}</i></p>
+    <p style="margin-top:15px;"><b>📜 Код:</b></p>
+    <div class="block-stack" style="background:#f5f7ff; padding:15px; border-radius:10px;">
+      ${codeHtml}
+    </div>
+    <p style="margin-top:15px;"><b>Выбери ответ:</b></p>
+    <div class="quiz-options" id="predictOptions">${optsHtml}</div>
+    <div class="feedback" id="taskFeedback"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:15px;">
+      ${idx > 0 ? `<button class="btn secondary" onclick="showTask(${idx-1})">⬅️ Назад</button>` : ''}
+      <button class="btn warning" onclick="nextTask()">➡️ Следующее</button>
+    </div>
+  `;
+}
+
+function renderDebugTask(t, idx, done, diffStars, navHtml) {
+  const body = document.getElementById('taskBody');
+  const codeHtml = t.code.map((b, i) =>
+    `<div class="block ${b.type} debug-line" data-line="${i}">${b.text}</div>`
+  ).join('');
+  body.innerHTML = `
+    ${navHtml}
+    <h3>${t.title} ${done ? '✅' : ''}
+      <span style="font-size:0.8em; color:#888;">${diffStars}</span>
+      <span class="task-counter">Задание ${idx + 1} / ${tasks.length}</span>
+    </h3>
+    <p style="font-size:1.05em; margin:10px 0;">${t.description}</p>
+    <p style="color:#666;"><i>💡 Подсказка: ${t.hint}</i></p>
+    <p style="margin-top:15px;"><b>📜 Код (кликни на ошибочную строку):</b></p>
+    <div class="block-stack" id="debugStack" style="background:#f5f7ff; padding:15px; border-radius:10px;">
+      ${codeHtml}
+    </div>
+    <div class="feedback" id="taskFeedback"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:15px;">
+      ${idx > 0 ? `<button class="btn secondary" onclick="showTask(${idx-1})">⬅️ Назад</button>` : ''}
+      <button class="btn warning" onclick="nextTask()">➡️ Следующее</button>
+    </div>
+  `;
+  document.querySelectorAll('#debugStack .debug-line').forEach(el => {
+    el.addEventListener('click', () => checkDebug(parseInt(el.dataset.line)));
+  });
+}
+
+function checkPredict(idx) {
+  const t = tasks[currentTask];
+  const fb = document.getElementById('taskFeedback');
+  const opts = document.querySelectorAll('#predictOptions .quiz-option');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  if (idx === t.answer) {
+    opts[idx].classList.add('correct');
+    if (!state.tasksDone[currentTask]) {
+      state.tasksDone[currentTask] = true;
+      save();
+    }
+    fb.className = 'feedback show success';
+    fb.innerHTML = `🎉 Правильно! Ты отлично читаешь код! ⭐ Теперь можешь идти дальше ➡️`;
+  } else {
+    opts[idx].classList.add('wrong');
+    opts[t.answer].classList.add('correct');
+    fb.className = 'feedback show error';
+    fb.innerHTML = `❌ Не совсем. Правильный ответ выделен зелёным. Попробуй разобраться, почему!<br><small>💡 Подсказка: ${t.hint}</small>`;
+  }
+}
+
+function checkDebug(lineIdx) {
+  const t = tasks[currentTask];
+  const fb = document.getElementById('taskFeedback');
+  const blocks = document.querySelectorAll('#debugStack .debug-line');
+  if (lineIdx === t.wrongIndex) {
+    blocks[lineIdx].style.background = '#b8f5c0';
+    blocks[lineIdx].style.color = '#1a6b2c';
+    if (!state.tasksDone[currentTask]) {
+      state.tasksDone[currentTask] = true;
+      save();
+    }
+    fb.className = 'feedback show success';
+    fb.innerHTML = `🎉 Верно! Ты нашёл ошибку — настоящий детектив кода! ⭐ Теперь можешь идти дальше ➡️`;
+  } else {
+    blocks[lineIdx].style.background = '#ffb8b8';
+    blocks[lineIdx].style.color = '#8b1a1a';
+    setTimeout(() => {
+      blocks[lineIdx].style.background = '';
+      blocks[lineIdx].style.color = '';
+    }, 800);
+    fb.className = 'feedback show error';
+    fb.innerHTML = `❌ Не эта строка. Попробуй ещё раз!`;
+  }
+}
+
+function setupDragAndDrop() {
+  const pool = document.getElementById('pool');
+  const dropZone = document.getElementById('dropZone');
+  if (!pool || !dropZone) return;
+
+  document.querySelectorAll('.draggable').forEach(el => {
+    el.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', el.dataset.idx);
+      setTimeout(() => el.style.opacity = '0.4', 0);
+    });
+    el.addEventListener('dragend', e => el.style.opacity = '1');
+    el.addEventListener('click', () => {
+      if (el.parentElement.id === 'pool') {
+        dropZone.appendChild(el);
+      } else {
+        pool.appendChild(el);
+      }
+    });
+  });
+
+  [pool, dropZone].forEach(zone => {
+    zone.addEventListener('dragover', e => {
+      e.preventDefault();
+      zone.classList.add('over');
+    });
+    zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('over');
+      const idx = e.dataTransfer.getData('text/plain');
+      const el = document.querySelector(`[data-idx="${idx}"]`);
+      if (el) zone.appendChild(el);
+    });
+  });
+}
+
+function checkTask() {
+  const t = tasks[currentTask];
+  const fb = document.getElementById('taskFeedback');
+  const dropZone = document.getElementById('dropZone');
+  const userOrder = Array.from(dropZone.querySelectorAll('.draggable')).map(el => el.dataset.text);
+  const correct = JSON.stringify(userOrder) === JSON.stringify(t.answer);
+  if (correct) {
+    if (!state.tasksDone[currentTask]) {
+      state.tasksDone[currentTask] = true;
+      save();
+    }
+    fb.className = 'feedback show success';
+    fb.innerHTML = `🎉 Молодец! Код собран правильно! Ты получил звезду ⭐ Теперь можешь идти дальше ➡️`;
+  } else {
+    fb.className = 'feedback show error';
+    fb.innerHTML = `❌ Пока не совсем верно. Попробуй ещё раз!<br><small>💡 Подсказка: ${t.hint}</small>`;
+  }
+}
+
+function resetTask() {
+  showTask(currentTask);
+}
+
+// ============ ПРОГРЕСС ============
+function updateProgress() {
+  document.getElementById('pLessons').textContent = Object.keys(state.lessons).length;
+  document.getElementById('pQuiz').textContent = state.quizCorrect;
+  document.getElementById('pTasks').textContent = Object.keys(state.tasksDone).length;
+  const stars = getStars();
+  document.getElementById('pStars').textContent = stars;
+  document.getElementById('progressStars').textContent = '⭐'.repeat(Math.min(stars, 30)) || 'Пока нет звёзд';
+
+  let rank = '🌱 Новичок';
+  if (stars >= 5) rank = '🐣 Ученик';
+  if (stars >= 10) rank = '🐱 Кото-программист';
+  if (stars >= 15) rank = '🦊 Мастер Scratch';
+  if (stars >= 20) rank = '🦄 Легенда кода';
+  document.getElementById('rankText').innerHTML = `Твой уровень: <b>${rank}</b>`;
+}
+
+function updateHome() {
+  document.getElementById('statLessons').textContent = Object.keys(state.lessons).length;
+  document.getElementById('statQuiz').textContent = state.quizCorrect;
+  document.getElementById('statStars').textContent = getStars();
+}
+
+function resetProgress() {
+  if (confirm('Точно хочешь начать заново? Весь прогресс будет стёрт!')) {
+    localStorage.clear();
+    state = { lessons: {}, quizCorrect: 0, tasksDone: {}, currentQuiz: 0, quizAnswered: false };
+    updateProgress();
+    updateHome();
+    renderCategories();
+    alert('Прогресс сброшен. Удачи! 🚀');
+  }
+}
+
+// ============ СТАРТ ============
+renderCategories();
+updateHome();
+</script>
+</body>
+</html>
